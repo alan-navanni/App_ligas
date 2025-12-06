@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Control de ligas deportivas</title>
+    <link rel="stylesheet" href="menu.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="flex flex-col items-center justify-start min-h-screen">
+
+    <header class="w-full bg-red-600 text-white shadow-lg p-4 border-b border-white-700 fixed top-0 left-0 z-50">
+        <div class="container mx-auto flex items-center justify-center">
+            <div class="text-white text-3xl font-extrabold tracking-tight">
+                Control de ligas deportivas
+            </div>
+        </div>
+    </header>
+
+    <main id="main-content" class="flex-grow flex items-start justify-center p-4 w-full sm:max-w-md md:max-w-lg lg:max-w-2xl mt-20">
+                                            
+        <div id="main-menu-section" class="bg-white p-8 rounded-xl shadow-lg w-full text-center">
+            <h1 class="text-3xl font-bold text-red-600 mb-8">Bienvenido al acceso a la Plataforma de Ligas</h1>
+            <p class="text-gray-700 text-lg mb-6">Usa los enlaces para acceder a las diferentes ligas disponibles.</p>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <a href="#" id="menuInventoryBtn" class="button-link small-button bg-red-500 hover:bg-blue-700 text-white font-bold py-3 px-4 rounded-lg shadow-md transition duration-300">
+                    LIGA 1
+                </a>
+                <a href="#" id="menuPOSBtn" class="button-link small-button bg-blue-500 hover:bg-blue-700 text-white font-bold py-3 px-4 rounded-lg shadow-md transition duration-300">
+                    LIGA 2
+                </a>
+                <a href="index.html" class="button-link small-button bg-blue-500 hover:bg-blue-700 text-white font-bold py-3 px-4 rounded-lg shadow-md transition duration-300">
+                    LIGA 3
+                </a>
+            </div>
+        </div>
+
+        <div id="inventory-management-section" class="bg-white p-8 rounded-xl shadow-lg w-full" style="display: none;">
+            <h1 class="text-3xl font-bold text-center text-gray-800 mb-8">LIGA 1</h1>
+            
+            <div class="flex border-b border-gray-200 mb-4">
+                <button id="tabInventario" class="tab-button active" data-content="contentEstadisticas">ESTADISTICAS GENERALES</button>
+                <button id="tabEditar" class="tab-button" data-content="contentCalendario">CALENDARIO</button>
+                <button id="tabAgregar" class="tab-button" data-content="contentPartidos">PARTIDOS DE LA SEMANA</button>
+            </div>
+
+            <div id="contentEstadisticas" class="tab-content active">
+                <h2 class="text-2xl font-semibold text-gray-700 mb-4">Tabla de Posiciones </h2>
+                
+                <div class="flex justify-start mb-4">
+                    <button id="addTeamBtn" class="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline">
+                        + Agregar Equipo
+                    </button>
+                </div>
+
+                <div class="overflow-x-auto overflow-y-auto max-h-[400px] mt-4">
+                    <table id="league-table" class="min-w-full bg-gray border border-gray-400" autocomplete="off">
+                        <thead>
+                            <tr>
+                                <th class="py-2 px-4 border-b text-left sticky top-0 bg-white z-10">#</th>
+                                <th class="py-2 px-4 border-b text-left sticky top-0 bg-white z-10">Equipo</th>
+                                <th class="py-2 px-4 border-b text-center sticky top-0 bg-white z-10">PJ</th>
+                                <th class="py-2 px-4 border-b text-center sticky top-0 bg-white z-10">PG</th>
+                                <th class="py-2 px-4 border-b text-center sticky top-0 bg-white z-10">PE</th>
+                                <th class="py-2 px-4 border-b text-center sticky top-0 bg-white z-10">PP</th>
+                                <th class="py-2 px-4 border-b text-center sticky top-0 bg-white z-10">GF</th>
+                                <th class="py-2 px-4 border-b text-center sticky top-0 bg-white z-10">GC</th>
+                                <th class="py-2 px-4 border-b font-bold text-center sticky top-0 bg-white z-10">DG</th>
+                                <th class="py-2 px-4 border-b font-bold text-center sticky top-0 bg-white z-10">PTS</th>
+                                <th class="py-2 px-4 border-b text-center sticky top-0 bg-white z-10">Acción</th>
+                            </tr>
+                        </thead>
+                        <tbody id="leagueTableBody">
+                        </tbody>
+                    </table>
+                </div>
+                <div class="flex justify-between items-center mt-4">
+                    <div class="flex space-x-4">
+                        <button id="saveDataBtn" class="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline">
+                            Guardar Cambios
+                        </button>
+                        <button id="shareWhatsappBtn" class="bg-green-500 hover:bg-green-700 text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline flex items-center">
+                            <svg class="w-5 h-5 mr-2" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10c1.55 0 3.05-.38 4.39-1.09l.4-.24-1.72-4.99c-.66-.23-1.39-.35-2.14-.35-4.41 0-8 3.59-8 8s3.59 8 8 8 8-3.59 8-8c0-.75-.12-1.48-.35-2.14l4.99 1.72.24-.4c.71-1.34 1.09-2.84 1.09-4.39C22 6.48 17.52 2 12 2zm-1.5 13.5v-3h3v3h-3zm1.5-6c.83 0 1.5-.67 1.5-1.5S13.33 7.5 12.5 7.5 11 8.17 11 9s.67 1.5 1.5 1.5z"/>
+                                <path d="M17.47 14.28c-.01-.01-.02-.02-.03-.02l-3.32-3.32c-.1-.1-.23-.15-.35-.15s-.25.05-.35.15c-.2.2-.2.51 0 .71l2.45 2.45-2.45 2.45c-.2.2-.2.51 0 .71.1.1.23.15.35.15s-.25-.05.35-.15l3.32-3.32c.01.01.02.02.03-.02.09-.09.14-.21.14-.35 0-.14-.05-.26-.14-.35zM7.5 14.28c-.01-.01-.02-.02-.03-.02L4.15 10.94c-.2-.2-.2-.51 0-.71.1-.1.23-.15.35-.15s.25.05.35.15l3.32 3.32c.01.01.02.02.03.02.09.09.14.21.14.35 0 .14-.05.26-.14.35z"/>
+                                <path fill="none" d="M0 0h24v24H0z"/>
+                            </svg>
+                            Compartir Tabla
+                        </button>
+                    </div>
+                    <span id="updateDateSpan" class="text-gray-500 text-sm">Actualizado: --/--/----</span>
+                </div>
+            </div>
+
+            <div id="contentCalendario" class="tab-content">
+                <h2 class="text-2xl font-semibold text-gray-700 mb-4">Calendario de Partidos y Horarios</h2>
+                
+                <div class="flex space-x-4 justify-start mb-4">
+                    <button id="addMatchBtn" class="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline">
+                        + Agregar Partido
+                    </button>
+                    <button id="shareCalendarBtn" class="bg-green-500 hover:bg-green-700 text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline flex items-center">
+                        <svg class="w-5 h-5 mr-2" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10c1.55 0 3.05-.38 4.39-1.09l.4-.24-1.72-4.99c-.66-.23-1.39-.35-2.14-.35-4.41 0-8 3.59-8 8s3.59 8 8 8 8-3.59 8-8c0-.75-.12-1.48-.35-2.14l4.99 1.72.24-.4c.71-1.34 1.09-2.84 1.09-4.39C22 6.48 17.52 2 12 2zm-1.5 13.5v-3h3v3h-3zm1.5-6c.83 0 1.5-.67 1.5-1.5S13.33 7.5 12.5 7.5 11 8.17 11 9s.67 1.5 1.5 1.5z"/>
+                            <path d="M17.47 14.28c-.01-.01-.02-.02-.03-.02l-3.32-3.32c-.1-.1-.23-.15-.35-.15s-.25.05-.35.15c-.2.2-.2.51 0 .71l2.45 2.45-2.45 2.45c-.2.2-.2.51 0 .71.1.1.23.15.35.15s-.25-.05.35-.15l3.32-3.32c.01.01.02.02.03-.02.09-.09.14-.21.14-.35 0-.14-.05-.26-.14-.35zM7.5 14.28c-.01-.01-.02-.02-.03-.02L4.15 10.94c-.2-.2-.2-.51 0-.71.1-.1.23-.15.35-.15s.25.05.35.15l3.32 3.32c.01.01.02.02.03.02.09.09.14.21.14.35 0 .14-.05.26-.14.35z"/>
+                            <path fill="none" d="M0 0h24v24H0z"/>
+                        </svg>
+                        Compartir Calendario
+                    </button>
+                </div>
+                
+                <div class="overflow-x-auto overflow-y-auto max-h-[400px] mt-4">
+                    <table id="tabla-partidos" class="min-w-full bg-white border border-gray-400">
+                        <thead>
+                            <tr>
+                                <th class="py-2 px-4 border-b text-left sticky top-0 bg-white z-10">Fecha</th>
+                                <th class="py-2 px-4 border-b text-left sticky top-0 bg-white z-10">Partido</th>
+                                <th class="py-2 px-4 border-b text-left sticky top-0 bg-white z-10">Sede</th>
+                                <th class="py-2 px-4 border-b text-left sticky top-0 bg-white z-10">Horario</th>
+                                <th class="py-2 px-4 border-b text-center sticky top-0 bg-white z-10">Acciones</th>
+                            </tr>
+                        </thead>
+                        <tbody id="calendarioTableBody">
+                            </tbody>
+                    </table>
+                </div>
+
+                <p class="nota-edicion">
+                    *Haz click en cualquier campo (excepto Acciones) para editarlo directamente (usa el botón de guardar). Usa el input de la Fecha.
+                </p>
+            </div>
+
+            <div id="contentPartidos" class="tab-content">
+                <h2 class="text-2xl font-semibold text-gray-700 mb-4">Próximos Partidos de la Semana</h2>
+                
+                <div class="flex space-x-4 justify-start mb-4">
+                    <button id="shareWeekMatchesBtn" class="bg-green-500 hover:bg-green-700 text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline flex items-center">
+                        <svg class="w-5 h-5 mr-2" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10c1.55 0 3.05-.38 4.39-1.09l.4-.24-1.72-4.99c-.66-.23-1.39-.35-2.14-.35-4.41 0-8 3.59-8 8s3.59 8 8 8 8-3.59 8-8c0-.75-.12-1.48-.35-2.14l4.99 1.72.24-.4c.71-1.34 1.09-2.84 1.09-4.39C22 6.48 17.52 2 12 2zm-1.5 13.5v-3h3v3h-3zm1.5-6c.83 0 1.5-.67 1.5-1.5S13.33 7.5 12.5 7.5 11 8.17 11 9s.67 1.5 1.5 1.5z"/>
+                            <path d="M17.47 14.28c-.01-.01-.02-.02-.03-.02l-3.32-3.32c-.1-.1-.23-.15-.35-.15s-.25.05-.35.15c-.2.2-.2.51 0 .71l2.45 2.45-2.45 2.45c-.2.2-.2.51 0 .71.1.1.23.15.35.15s-.25-.05.35-.15l3.32-3.32c.01.01.02.02.03-.02.09-.09.14-.21.14-.35 0-.14-.05-.26-.14-.35zM7.5 14.28c-.01-.01-.02-.02-.03-.02L4.15 10.94c-.2-.2-.2-.51 0-.71.1-.1.23-.15.35-.15s.25.05.35.15l3.32 3.32c.01.01.02.02.03.02.09.09.14.21.14.35 0 .14-.05.26-.14.35z"/>
+                            <path fill="none" d="M0 0h24v24H0z"/>
+                        </svg>
+                        Compartir Partidos de la Semana
+                    </button>
+                </div>
+                <div id="partidosDeLaSemanaContainer" class="overflow-x-auto mt-4">
+                    <table id="tabla-partidos-semana" class="min-w-full bg-white border border-gray-400">
+                        <thead>
+                            <tr>
+                                <th class="py-2 px-4 border-b text-left sticky top-0 bg-white z-10">Día</th>
+                                <th class="py-2 px-4 border-b text-left sticky top-0 bg-white z-10">Partido</th>
+                                <th class="py-2 px-4 border-b text-left sticky top-0 bg-white z-10">Sede</th>
+                                <th class="py-2 px-4 border-b text-left sticky top-0 bg-white z-10">Horario</th>
+                            </tr>
+                        </thead>
+                        <tbody id="partidosSemanaTableBody">
+                            </tbody>
+                    </table>
+                </div>
+
+                <p id="noPartidosMensaje" class="text-gray-600 italic mt-4" style="display: none;">
+                    No hay partidos programados en el calendario para esta semana.
+                </p>
+            </div>
+            <div class="mt-8 pt-4 border-t border-gray-100 flex justify-end">
+                <button id="backToMenuBtn" class="text-xs text-blue-500 hover:text-blue-700 focus:outline-none">
+                    ← Regresar al menú principal
+                </button>
+            </div>
+            
+        </div>
+    </main>
+
+    <script>
+        const DATOS_CALENDARIO = localStorage.getItem('liga1CalendarioData') ? JSON.parse(localStorage.getItem('liga1CalendarioData')) : []; 
+
+        let draftCalendarioData = [...DATOS_CALENDARIO];
+
+        function getNextMatchId() {
+            if (draftCalendarioData.length === 0) return 100; 
+            const maxId = Math.max(...draftCalendarioData.map(p => p.id));
+            return maxId + 1;
+        }
+
+        function agregarPartido() {
+            const teamName = prompt("Ingresa el nombre del Partido (Ej: Equipo A vs Equipo B):");
+
+            if (teamName && teamName.trim() !== "") {
+                const newId = getNextMatchId();
+                const newMatch = {
+                    id: newId,
+                    fecha: 'YYYY-MM-DD', 
+                    partido: teamName.trim(),
+                    sede: 'Por Definir',
+                    horario: 'HH:MM'
+                };
+                
+                draftCalendarioData.push(newMatch);
+                cargarCalendario();
+                alert(`Partido "${newMatch.partido}" agregado. ¡No olvides Guardar los cambios!`);
+            } else if (teamName !== null) {
+                alert("Debes ingresar un nombre para el partido.");
+            }
+        }
+        
+        function eliminarPartido(matchId) {
+            const partido = draftCalendarioData.find(p => p.id === matchId);
+            if (!partido) return;
+
+            if (confirm(`¿Estás seguro de eliminar el partido: "${partido.partido}"?`)) { 
+                draftCalendarioData = draftCalendarioData.filter(p => p.id !== matchId);
+                localStorage.setItem('liga1CalendarioData', JSON.stringify(draftCalendarioData));
+                cargarCalendario();
+                cargarPartidosDeLaSemana();
+                alert(`Partido ${partido.partido} eliminado y cambios guardados.`);
+            }
+        }
+
+        function handleCellEdit(event) {
+            const cell = event.target;
+            const matchId = parseInt(cell.dataset.id);
+            const fieldName = cell.dataset.field;
+            const newValue = cell.textContent.trim();
+            
+            const partidoAEditar = draftCalendarioData.find(p => p.id === matchId);
+            if (partidoAEditar) {
+                partidoAEditar[fieldName] = newValue;
+                cell.classList.add('text-blue-600', 'font-bold'); 
+            }
+        }
+
+        function guardarCambiosCalendario(matchId) {
+            const partidoModificado = draftCalendarioData.find(p => p.id === matchId);
+
+            if (partidoModificado) {
+                localStorage.setItem('liga1CalendarioData', JSON.stringify(draftCalendarioData));
+                
+                document.querySelector(`#tabla-partidos button[onclick*='${matchId}']`).closest('tr').querySelectorAll('.editable-field').forEach(cell => {
+                    cell.classList.remove('text-blue-600', 'font-bold');
+                    cell.closest('td').classList.remove('bg-yellow-100'); 
+                });
+                
+                alert(`Cambios para el partido ${partidoModificado.partido} guardados correctamente.`);
+                cargarCalendario(); 
+                cargarPartidosDeLaSemana(); 
+            }
+        }
+
+        function cargarCalendario() {
+            const tbody = document.getElementById('calendarioTableBody');
+            if (!tbody) return; 
+            
+            tbody.innerHTML = '';
+
+            if (draftCalendarioData.length === 0) {
+                const row = tbody.insertRow();
+                const cell = row.insertCell();
+                cell.colSpan = 5;
+                cell.classList.add('text-center', 'py-4', 'text-gray-500', 'italic');
+                cell.textContent = 'No hay partidos programados. Usa el botón "+ Agregar Partido" para empezar.';
+            } else {
+                draftCalendarioData.forEach(partido => {
+                    const row = tbody.insertRow();
+                    
+                    const fields = ['fecha', 'partido', 'sede', 'horario'];
+
+                    fields.forEach(field => {
+                        let cell = row.insertCell();
+                        
+                        if (field === 'fecha') {
+                            cell.innerHTML = `<input type="date" class="calendar-input" data-field="${field}" data-id="${partido.id}" value="${partido[field]}">`;
+                            cell.querySelector('input').addEventListener('change', (e) => {
+                                const matchId = parseInt(e.target.dataset.id);
+                                const fieldName = e.target.dataset.field;
+                                const newValue = e.target.value;
+                                
+                                const partidoAEditar = draftCalendarioData.find(p => p.id === matchId);
+                                if (partidoAEditar) {
+                                    partidoAEditar[fieldName] = newValue;
+                                    e.target.closest('td').classList.add('bg-yellow-100'); 
+                                }
+                            });
+                        } else {
+                            cell.innerHTML = partido[field];
+                            cell.setAttribute('contenteditable', 'true');
+                            cell.classList.add('editable-field');
+                            cell.dataset.field = field;
+                            cell.dataset.id = partido.id;
+                            cell.dataset.team = partido.partido; 
+                        }
+                    });
+                    
+                    let cellAcciones = row.insertCell();
+                    cellAcciones.classList.add('flex', 'space-x-2', 'items-center', 'justify-center');
+
+                    const saveButton = document.createElement('button');
+                    saveButton.textContent = '💾';
+                    saveButton.title = 'Guardar cambios del partido';
+                    saveButton.classList.add('bg-green-500', 'hover:bg-green-700', 'text-white', 'font-bold', 'p-1', 'rounded', 'text-lg', 'h-8', 'w-8');
+                    saveButton.onclick = () => guardarCambiosCalendario(partido.id);
+                    cellAcciones.appendChild(saveButton);
+                    
+                    const deleteButton = document.createElement('button');
+                    deleteButton.textContent = '🗑️';
+                    deleteButton.title = 'Eliminar partido';
+                    deleteButton.classList.add('bg-red-500', 'hover:bg-red-700', 'text-white', 'font-bold', 'p-1', 'rounded', 'text-lg', 'h-8', 'w-8');
+                    deleteButton.onclick = () => eliminarPartido(partido.id);
+                    cellAcciones.appendChild(deleteButton);
+                });
+
+                document.querySelectorAll('#tabla-partidos .editable-field').forEach(cell => {
+                    cell.removeEventListener('blur', handleCellEdit);
+                    cell.addEventListener('blur', handleCellEdit); 
+                });
+            }
+            
+        
+            const addMatchBtn = document.getElementById('addMatchBtn');
+            if(addMatchBtn) {
+                addMatchBtn.removeEventListener('click', agregarPartido);
+                addMatchBtn.addEventListener('click', agregarPartido);
+            }
+        }
+
+        function getWeekMatches() {
+            const today = new Date();
+            const startOfWeek = new Date(today);
+            const day = startOfWeek.getDay(); 
+            const diff = startOfWeek.getDate() - day + (day === 0 ? -6 : 1); 
+            startOfWeek.setDate(diff);
+            startOfWeek.setHours(0, 0, 0, 0);
+
+            const endOfWeek = new Date(startOfWeek);
+            endOfWeek.setDate(startOfWeek.getDate() + 6);
+            endOfWeek.setHours(23, 59, 59, 999);
+
+            return draftCalendarioData.filter(partido => {
+                if (partido.fecha === 'YYYY-MM-DD' || partido.horario === 'HH:MM') return false; 
+                const matchDateTime = new Date(partido.fecha + 'T' + partido.horario + ':00'); 
+                
+               
+                return matchDateTime >= startOfWeek && matchDateTime <= endOfWeek;
+            }).sort((a, b) => {
+                const dateA = new Date(a.fecha + 'T' + a.horario + ':00');
+                const dateB = new Date(b.fecha + 'T' + b.horario + ':00');
+                return dateA - dateB;
+            });
+        }
+
+        function getDayName(dateString) {
+            const days = ['Dom', 'Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb'];
+            const date = new Date(dateString + 'T00:00:00'); 
+            return days[date.getDay()];
+        }
+
+        function cargarPartidosDeLaSemana() {
+            const tbody = document.getElementById('partidosSemanaTableBody');
+            const noPartidos = document.getElementById('noPartidosMensaje');
+            
+            if (!tbody || !noPartidos) return; 
+
+            tbody.innerHTML = '';
+            const weekMatches = getWeekMatches();
+
+            if (weekMatches.length === 0) {
+                noPartidos.style.display = 'block';
+            } else {
+                noPartidos.style.display = 'none';
+                weekMatches.forEach(partido => {
+                    const row = tbody.insertRow();
+                    const dayName = getDayName(partido.fecha);
+
+                    row.innerHTML = `
+                        <td class="py-2 px-4 border-b text-left font-bold">${dayName} (${partido.fecha})</td>
+                        <td class="py-2 px-4 border-b text-left">${partido.partido}</td>
+                        <td class="py-2 px-4 border-b text-left">${partido.sede}</td>
+                        <td class="py-2 px-4 border-b text-left font-semibold text-red-600">${partido.horario}</td>
+                    `;
+                });
+            }
+        }
+        
+        function generateWeekMatchesText() {
+            const weekMatches = getWeekMatches(); 
+            
+            if (weekMatches.length === 0) {
+                return "⚽ *Partidos de la Semana - LIGA 1*\n\n¡No hay partidos programados para esta semana! Estén atentos al calendario.";
+            }
+
+            let text = "🗓️ *Partidos de la Semana - LIGA 1*\n\n";
+            
+            weekMatches.forEach(partido => {
+                const dayName = getDayName(partido.fecha);
+                
+                text += `📅 *${dayName}* (${partido.fecha})\n`;
+                text += `🆚 *Partido:* ${partido.partido}\n`;
+                text += `🏟️ *Sede:* ${partido.sede}\n`;
+                text += `⏰ *Hora:* ${partido.horario}\n`;
+                text += "--------------------------------------\n";
+            });
+            
+            return text;
+        }
+
+        function shareWeekMatchesViaWhatsapp() {
+            const tableText = generateWeekMatchesText();
+            
+            if (navigator.share) {
+                navigator.share({
+                    title: 'Partidos de la Semana - LIGA 1',
+                    text: tableText,
+                    url: window.location.href, 
+                }).catch((error) => console.log('Error compartiendo partidos de la semana:', error));
+            } else {
+                const whatsappUrl = `https://wa.me/?text=${encodeURIComponent(tableText)}`;
+                window.open(whatsappUrl, '_blank');
+            }
+        }
+        
+        function generateCalendarText(data) {
+            if (data.length === 0) {
+                return "⚽ *Calendario de Partidos - LIGA 1*\n\nNo hay partidos programados todavía.";
+            }
+
+            let text = "⚽ *Calendario de Partidos - LIGA 1*\n\n";
+            
+            const sortedData = [...data].sort((a, b) => {
+                const dateA = new Date(`${a.fecha}T${a.horario === 'HH:MM' ? '00:00' : a.horario}:00`);
+                const dateB = new Date(`${b.fecha}T${b.horario === 'HH:MM' ? '00:00' : b.horario}:00`);
+                return dateA - dateB;
+            });
+            
+            sortedData.forEach(partido => {
+                const date = partido.fecha === 'YYYY-MM-DD' ? 'Fecha Pendiente' : partido.fecha;
+                const time = partido.horario === 'HH:MM' ? 'Horario Pendiente' : partido.horario;
+                
+                text += `🗓️ *Fecha:* ${date}\n`;
+                text += `🆚 *Partido:* ${partido.partido}\n`;
+                text += `🏟️ *Sede:* ${partido.sede}\n`;
+                text += `⏰ *Hora:* ${time}\n`;
+                text += "--------------------------------------\n";
+            });
+            
+            return text;
+        }
+
+        
+        function shareCalendarViaWhatsapp() {
+            const tableText = generateCalendarText(draftCalendarioData);
+            
+            if (navigator.share) {
+                navigator.share({
+                    title: 'Calendario de Partidos - LIGA 1',
+                    text: tableText,
+                    url: window.location.href, 
+                }).catch((error) => console.log('Error compartiendo calendario:', error));
+            } else {
+                const whatsappUrl = `https://wa.me/?text=${encodeURIComponent(tableText)}`;
+                window.open(whatsappUrl, '_blank');
+            }
+        }
+
+
+        const capitalizeWords = (str) => {
+            if (!str) return '';
+            return str.toLowerCase().split(' ').map(word => {
+                return word.charAt(0).toUpperCase() + word.slice(1);
+            }).join(' ');
+        };
+
+        const generateTableText = (data) => {
+            if (data.length === 0) {
+                return "🏆 *Tabla de Posiciones - LIGA 1*\n\nLa tabla de posiciones de la liga está vacía.";
+            }
+
+            let text = "🏆 *Tabla de Posiciones - LIGA 1*\n\n";
+            
+            const maxNameLength = Math.max(...data.map(t => t.equipo.length), 6); 
+            
+            const header = `*#* | *Equipo${' '.repeat(maxNameLength - 6)}* | *PJ* | *PG* | *PE* | *PP* | *GF* | *GC* | *DG* | *PTS*`;
+            text += header + '\n';
+            text += "-".repeat(header.length + 10) + '\n';
+
+            data.forEach((team, index) => {
+                const position = index + 1;
+                const teamNamePadded = team.equipo + ' '.repeat(maxNameLength - team.equipo.length);
+
+                text += `${String(position).padStart(2, ' ')} | ${teamNamePadded} | ${String(team.pj).padStart(3, ' ')} | ${String(team.pg).padStart(3, ' ')} | ${String(team.pe).padStart(3, ' ')} | ${String(team.pp).padStart(3, ' ')} | ${String(team.gf).padStart(3, ' ')} | ${String(team.gc).padStart(3, ' ')} | ${String(team.dg).padStart(3, ' ')} | *${String(team.pts).padStart(3, ' ')}*\n`;
+            });
+            text += "-".repeat(header.length + 10) + '\n';
+            
+            const lastUpdate = document.getElementById('updateDateSpan').textContent.replace('Actualizado: ', '');
+            text += `\n_Datos actualizados al ${lastUpdate}_`;
+            
+            return text;
+        };
+        
+        const shareViaWhatsapp = () => {
+            const captureDraftData = window.captureDraftData;
+            if (typeof captureDraftData === 'function') {
+                captureDraftData(); 
+            } else {
+                console.error('captureDraftData no está definida en el ámbito global o antes de la llamada.');
+            }
+            
+            const dataToShare = window.draftData || []; 
+            
+            const calculateStats = window.calculateStats;
+            if (typeof calculateStats !== 'function') {
+                                                    console.error('calculateStats no está definida en el ámbito global.');
+                                                    return;
+            }
+
+            const calculatedData = dataToShare.map(team => calculateStats(team));
+            
+            const sortedData = [...calculatedData].sort((a, b) => {
+                if (b.pts !== a.pts) {
+                    return b.pts - a.pts; 
+                }
+                if (b.dg !== a.dg) { 
+                    return b.dg - a.dg; 
+                }
+                return a.equipo.localeCompare(b.equipo); 
+            });
+
+            const tableText = generateTableText(sortedData);
+            
+            if (navigator.share) {
+                navigator.share({
+                    title: 'Tabla de Posiciones - LIGA 1',
+                    text: tableText,
+                    url: window.location.href, 
+                }).catch((error) => console.log('Error compartiendo:', error));
+            } else {
+                const whatsappUrl = `https://wa.me/?text=${encodeURIComponent(tableText)}`;
+                window.open(whatsappUrl, '_blank');
+            }
+        };
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const STORAGE_KEY = 'liga1Data';
+            const DATE_KEY = 'liga1LastUpdate';
+            
+            const menuBtn = document.getElementById('menuInventoryBtn');
+            const backBtn = document.getElementById('backToMenuBtn');
+            const menuSection = document.getElementById('main-menu-section');
+            const leagueSection = document.getElementById('inventory-management-section');
+            const saveButton = document.getElementById('saveDataBtn');
+            const addButton = document.getElementById('addTeamBtn');
+            const shareButton = document.getElementById('shareWhatsappBtn'); 
+            const leagueTableBody = document.getElementById('leagueTableBody');
+            const dateSpan = document.getElementById('updateDateSpan');
+            const shareCalendarBtn = document.getElementById('shareCalendarBtn'); 
+            const shareWeekMatchesBtn = document.getElementById('shareWeekMatchesBtn');
+            
+           
+            const initialData = localStorage.getItem(STORAGE_KEY) ? JSON.parse(localStorage.getItem(STORAGE_KEY)) : [];
+            window.draftData = initialData; 
+            
+            const loadDate = () => {
+                const lastUpdate = localStorage.getItem(DATE_KEY) || '--/--/----';
+                dateSpan.textContent = `Actualizado: ${lastUpdate}`;
+            };
+
+            const calculateStats = (team) => {
+                team.pj = team.pg + team.pe + team.pp;
+                team.dg = team.gf - team.gc;
+                team.pts = (team.pg * 3) + (team.pe * 1);
+                return team;
+            };
+
+            window.calculateStats = calculateStats; 
+            
+            const sortAndRenderTable = (data) => {
+                const calculatedData = data.map(team => calculateStats(team));
+                calculatedData.sort((a, b) => {
+                    if (b.pts !== a.pts) return b.pts - a.pts;
+                    if (b.dg !== a.dg) return b.dg - a.dg;
+                    return a.equipo.localeCompare(b.equipo);
+                });
+
+                leagueTableBody.innerHTML = '';
+                calculatedData.forEach((team, index) => {
+                    const row = leagueTableBody.insertRow();
+                    row.innerHTML = `
+                        <td class="py-2 px-4 border-b text-center font-bold">${index + 1}</td>
+                        <td class="py-2 px-4 border-b text-left editable-field" contenteditable="true" data-field="equipo" data-id="${team.id}">${capitalizeWords(team.equipo)}</td>
+                        <td class="py-2 px-4 border-b text-center stats-input" readonly data-field="pj" data-id="${team.id}">${team.pj}</td>
+                        <td class="py-2 px-4 border-b text-center editable-field" contenteditable="true" data-field="pg" data-id="${team.id}">${team.pg}</td>
+                        <td class="py-2 px-4 border-b text-center editable-field" contenteditable="true" data-field="pe" data-id="${team.id}">${team.pe}</td>
+                        <td class="py-2 px-4 border-b text-center editable-field" contenteditable="true" data-field="pp" data-id="${team.id}">${team.pp}</td>
+                        <td class="py-2 px-4 border-b text-center editable-field" contenteditable="true" data-field="gf" data-id="${team.id}">${team.gf}</td>
+                        <td class="py-2 px-4 border-b text-center editable-field" contenteditable="true" data-field="gc" data-id="${team.id}">${team.gc}</td>
+                        <td class="py-2 px-4 border-b text-center font-bold text-blue-600 stats-input" readonly data-field="dg" data-id="${team.id}">${team.dg}</td>
+                        <td class="py-2 px-4 border-b text-center font-bold text-red-600 stats-input" readonly data-field="pts" data-id="${team.id}">${team.pts}</td>
+                        <td class="py-2 px-4 border-b text-center"><button class="text-red-500 hover:text-red-700" onclick="deleteTeam(${team.id})">🗑️</button></td>
+                    `;
+                });
+                document.querySelectorAll('#league-table .editable-field').forEach(cell => {
+                    cell.removeEventListener('blur', handleStatCellEdit);
+                    cell.addEventListener('blur', handleStatCellEdit);
+                });
+            };
+
+            const handleStatCellEdit = (event) => {
+                const cell = event.target;
+                const teamId = parseInt(cell.dataset.id);
+                const fieldName = cell.dataset.field;
+                let newValue = cell.textContent.trim();
+
+                const team = window.draftData.find(t => t.id === teamId);
+                if (team) {
+                    if (fieldName !== 'equipo') {
+                        newValue = parseInt(newValue) || 0;
+                    }
+                    team[fieldName] = newValue;
+                    cell.classList.add('text-blue-600', 'font-bold');
+                    
+          
+                    const updatedTeam = calculateStats(team);
+                    cell.closest('tr').querySelector(`[data-field="pj"]`).textContent = updatedTeam.pj;
+                    cell.closest('tr').querySelector(`[data-field="dg"]`).textContent = updatedTeam.dg;
+                    cell.closest('tr').querySelector(`[data-field="pts"]`).textContent = updatedTeam.pts;
+                }
+            };
+
+            const getNextTeamId = () => {
+                if (window.draftData.length === 0) return 1;
+                const maxId = Math.max(...window.draftData.map(t => t.id));
+                return maxId + 1;
+            };
+
+            const addTeam = () => {
+                const teamName = prompt("Ingresa el nombre del equipo:");
+                if (teamName && teamName.trim() !== "") {
+                    const newId = getNextTeamId();
+                    const newTeam = {
+                        id: newId,
+                        equipo: teamName.trim().toUpperCase(),
+                        pg: 0, pe: 0, pp: 0,
+                        gf: 0, gc: 0,
+                        pj: 0, dg: 0, pts: 0 
+                    };
+                    window.draftData.push(newTeam);
+                    sortAndRenderTable(window.draftData);
+                    alert(`Equipo "${newTeam.equipo}" agregado. ¡No olvides Guardar los cambios!`);
+                } else if (teamName !== null) {
+                    alert("Debes ingresar un nombre para el equipo.");
+                }
+            };
+
+            window.deleteTeam = (teamId) => { 
+                const team = window.draftData.find(t => t.id === teamId);
+                if (!team) return;
+
+                if (confirm(`¿Estás seguro de eliminar al equipo: "${team.equipo}"?`)) { 
+                    window.draftData = window.draftData.filter(t => t.id !== teamId);
+                    localStorage.setItem(STORAGE_KEY, JSON.stringify(window.draftData)); 
+                    sortAndRenderTable(window.draftData);
+                    alert(`Equipo ${team.equipo} eliminado y cambios guardados.`);
+                }
+            };
+
+            const saveData = () => {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(window.draftData));
+                const now = new Date();
+                const dateString = `${String(now.getDate()).padStart(2, '0')}/${String(now.getMonth() + 1).padStart(2, '0')}/${now.getFullYear()} ${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+                localStorage.setItem(DATE_KEY, dateString);
+                loadDate();
+                sortAndRenderTable(window.draftData);
+                alert("Cambios guardados y tabla actualizada.");
+            };
+
+            window.captureDraftData = () => { 
+                window.draftData = [...window.draftData]; 
+            };
+
+
+
+            menuBtn.addEventListener('click', (e) => {
+                e.preventDefault();
+                menuSection.style.display = 'none';
+                leagueSection.style.display = 'block';
+                
+             
+                loadDate();
+                sortAndRenderTable(window.draftData);
+                cargarCalendario();
+                cargarPartidosDeLaSemana(); 
+            });
+
+            backBtn.addEventListener('click', () => {
+                leagueSection.style.display = 'none';
+                menuSection.style.display = 'block';
+            });
+
+            document.querySelectorAll('.tab-button').forEach(button => {
+                button.addEventListener('click', function() {
+                    document.querySelectorAll('.tab-button').forEach(btn => btn.classList.remove('active'));
+                    document.querySelectorAll('.tab-content').forEach(content => content.classList.remove('active'));
+
+                    this.classList.add('active');
+                    document.getElementById(this.dataset.content).classList.add('active');
+                    
+                   
+                    if (this.dataset.content === 'contentPartidos') {
+                        cargarPartidosDeLaSemana();
+                    }
+                });
+            });
+
+          
+            saveButton.addEventListener('click', saveData);
+            addButton.addEventListener('click', addTeam);
+            shareButton.addEventListener('click', shareViaWhatsapp);
+            shareCalendarBtn.addEventListener('click', shareCalendarViaWhatsapp);
+        
+            if (shareWeekMatchesBtn) {
+                shareWeekMatchesBtn.addEventListener('click', shareWeekMatchesViaWhatsapp);
+            }
+
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,133 @@
+body {
+    min-height: 100vh;
+    position: relative;
+    overflow-x: hidden;
+    background-image: url('menus.jpg');
+    background-position: center;
+    background-size: cover;
+    background-attachment: fixed;
+}
+
+#main-content { 
+    margin: 0 auto;
+    box-sizing: border-box;
+    padding: 0 1rem;
+}
+
+#main-menu-section,
+#inventory-management-section {
+    border: 3px solid #db2727;
+    margin-top: 10rem;
+    position: relative;
+    width: 100%;
+}
+
+.tab-button {
+    padding: 10px 15px;
+    cursor: pointer;
+    border: none;
+    background-color: transparent;
+    color: #6b7280;
+    font-weight: 500;
+    transition: all 0.3s;
+    border-bottom: 2px solid transparent;
+}
+
+.tab-button.active {
+    color: #ef4444;
+    border-bottom: 3px solid #ef4444;
+    font-weight: 700;
+}
+
+.tab-content {
+    width: 100%;
+    display: none;
+}
+
+.tab-content.active {
+    display: block;
+}
+
+.stats-input {
+    appearance: none;
+    width: 100%; 
+    padding: 4px; 
+    border: 1px solid #d1d5db; 
+    border-radius: 4px;
+    text-align: center;
+}
+
+.stats-input[readonly] {
+    background-color: #f3f4f6;
+    cursor: default;
+    color: #4b5563;
+    font-weight: 600;
+}
+
+.calendar-input {
+    width: 100%;
+    padding: 4px;
+    border: 1px solid #d1d5db; 
+    border-radius: 4px;
+    text-align: center;
+}
+
+#league-table {
+    min-width: 800px;
+}
+
+#tabla-partidos {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+
+#tabla-partidos th, 
+#tabla-partidos td {
+    border: 1px solid #ddd;
+    padding: 8px;
+    text-align: left;
+}
+
+#tabla-partidos th {
+    background-color: #f2f2f2;
+    white-space: nowrap;
+}
+
+.editable-field {
+    cursor: pointer;
+    min-width: 50px; 
+    padding: 8px 4px;
+    border-bottom: 1px dashed #6b7280; 
+}
+
+.editable-field:focus {
+    outline: none;
+    background-color: #fffacd;
+    border-bottom: 2px solid #2563eb;
+}
+
+.nota-edicion {
+    margin-top: 1rem;
+    font-size: 0.875rem;
+    color: #6b7280;
+    font-style: italic;
+}
+
+@media (min-width: 640px) { 
+    #main-content {
+        max-width: 500px;
+    }
+}
+
+@media (min-width: 768px) { 
+    #main-content {
+        max-width: 600px;
+    }
+}
+
+@media (min-width: 1024px) { 
+    #main-content {
+        max-width: 800px;
+    }
+}
